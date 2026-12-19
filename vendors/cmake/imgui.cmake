@@ -1,9 +1,9 @@
 add_library(ImGui STATIC)
-add_library(ImGui::ImGui ALIAS ImGUI)
+add_library(ImGui::ImGui ALIAS ImGui)
 
 set(IMGUI_DIRECTORY "${CMAKE_SOURCE_DIR}/vendors/imgui")
 
-target_sources(ImGUI PUBLIC
+target_sources(ImGui PUBLIC
         "${IMGUI_DIRECTORY}/imgui.cpp"
         "${IMGUI_DIRECTORY}/imgui_draw.cpp"
         "${IMGUI_DIRECTORY}/imgui_demo.cpp"
@@ -11,17 +11,17 @@ target_sources(ImGUI PUBLIC
         "${IMGUI_DIRECTORY}/imgui_widgets.cpp"
 )
 
-target_include_directories(ImGUI PUBLIC ${IMGUI_DIRECTORY})
+target_include_directories(ImGui PUBLIC ${IMGUI_DIRECTORY})
 
 if(GRAPHIC_BACKEND STREQUAL "OpenGL")
     find_package(OpenGL REQUIRED)
 
-    target_sources(ImGUI PUBLIC
+    target_sources(ImGui PUBLIC
         "${IMGUI_DIRECTORY}/backends/imgui_impl_opengl3.cpp"
         "${IMGUI_DIRECTORY}/backends/imgui_impl_glfw.cpp"
     )
 
-    target_link_libraries(ImGUI PUBLIC
+    target_link_libraries(ImGui PUBLIC
             glfw
             glm::glm
             glad::glad
